@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Dani ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(135deg,#ffd6e0,#ffe6f0);
+    font-family: Arial, Helvetica, sans-serif;
+    text-align:center;
+    overflow:hidden;
+    padding-bottom:100px;
+}
+
+/* PANTALLA INICIAL */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    transition:1s ease;
+    text-align:center;
+    padding:20px;
+}
+
+#intro h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+#intro p{
+    color:white;
+    margin-top:15px;
+    font-size:14px;
+}
+
+#verBtn{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    border:none;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    box-shadow:0 0 20px rgba(255,255,255,0.8);
+    transition:0.3s;
+}
+
+#verBtn:hover{
+    transform:scale(1.1);
+}
+
+/* Animación salida */
+.ocultar{
+    opacity:0;
+    transform:scale(1.3);
+}
+
+/* Contenido principal */
+#contenido{
+    display:none;
+}
+
+/* Encabezado */
+.encabezado{
+    font-size:26px;
+    margin-top:40px;
+    font-weight:bold;
+    color:#ff2e63;
+}
+
+/* Texto */
+p{
+    font-size:18px;
+    padding:0 25px;
+}
+
+/* Botón */
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+/* Imagen centrada */
+#imagenEspecial{
+    display:none;
+    margin:20px auto 0 auto;
+    max-width:260px;
+    border-radius:20px;
+}
+
+/* Contador */
+#contadorContainer{
+    display:none;
+    margin-top:20px;
+}
+
+#contador{
+    margin-top:5px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* Corazones cayendo */
+.falling-heart{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+/* Firma */
+.firma{
+    position:fixed;
+    bottom:10px;
+    right:15px;
+    font-size:14px;
+    color:#444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla inicial -->
+<div id="intro">
+    <h2>Para ti Daniela Michel Charris Patiño, Mi amorcito :></h2>
+    <button id="verBtn" onclick="entrar()">Ver</button>
+    <p>No te rías me quedó feo :( jajajaja</p>
+</div>
+
+<!-- Contenido -->
+<div id="contenido">
+
+<div class="encabezado">E ❤️ D</div>
+
+<h2>Gracias por estar para mi siempre :></h2>
+
+<p>
+Eres la razón por la que sonrío sin motivo,  
+la voz que calma mis días malos  
+y la certeza de que el amor existe de verdad.  
+Feliz San Valentín, mi todo.  
+Te amo más de lo que las palabras alcanzan a decir.
+</p>
+
+<button onclick="mostrarSorpresa()">Presiona aquí Dani ❤️</button>
+
+<img id="imagenEspecial" src="foto.jpg">
+
+<div id="contadorContainer">
+    <div style="font-weight:bold;">
+        Mi amor por ti comenzó desde hace:
+    </div>
+    <div id="contador"></div>
+</div>
+
+<div class="firma">
+De tu novio Ebert para Mi princesa Daniela
+</div>
+
+</div>
+
+<script>
+const fechaInicio = new Date("2023-05-25T00:00:00");
+
+function entrar(){
+    const intro = document.getElementById("intro");
+    intro.classList.add("ocultar");
+
+    setTimeout(()=>{
+        intro.style.display="none";
+        document.getElementById("contenido").style.display="block";
+        document.body.style.overflow="auto";
+    },1000);
+}
+
+function mostrarSorpresa(){
+    document.getElementById("imagenEspecial").style.display="block";
+    document.getElementById("contadorContainer").style.display="block";
+    lanzarCorazones();
+    iniciarContador();
+}
+
+function iniciarContador(){
+    setInterval(()=>{
+        const ahora = new Date();
+        const diferencia = ahora - fechaInicio;
+
+        const dias = Math.floor(diferencia / (1000*60*60*24));
+        const horas = Math.floor((diferencia / (1000*60*60)) % 24);
+        const minutos = Math.floor((diferencia / (1000*60)) % 60);
+        const segundos = Math.floor((diferencia / 1000) % 60);
+
+        document.getElementById("contador").innerHTML =
+        `${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos ❤️`;
+    },1000);
+}
+
+function lanzarCorazones(){
+    for(let i=0;i<25;i++){
+        const heart=document.createElement("div");
+        heart.className="falling-heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+</script>
+
+</body>
+</html>
